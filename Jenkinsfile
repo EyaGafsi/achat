@@ -30,6 +30,16 @@ pipeline {
             }
         }
 
+        stage('SonarQube Analysis') {
+            steps {
+                echo 'Analyse de la qualite du code avec SonarQube'
+
+                withSonarQubeEnv('SonarQube') {
+                    sh './mvnw -B sonar:sonar -Dsonar.projectKey=achat'
+                }
+            }
+        }
+
         stage('Archive') {
             steps {
                 archiveArtifacts(
@@ -57,3 +67,4 @@ pipeline {
         }
     }
 }
+`
