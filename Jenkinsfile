@@ -35,7 +35,7 @@ pipeline {
                 echo 'Analyse de la qualite du code avec SonarQube'
 
                 withSonarQubeEnv('SonarQube') {
-                    sh './mvnw -B sonar:sonar -Dsonar.projectKey=achat'
+                    sh './mvnw -B org.sonarsource.scanner.maven:sonar-maven-plugin:sonar -Dsonar.projectKey=achat'
                 }
             }
         }
